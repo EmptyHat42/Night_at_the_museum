@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Night_at_the_museum.Tests/Night_at_the_museum.Tests.csproj" />
   <Project Path="Night_at_the_museum/Night_at_the_museum.csproj" />
 </Solution>
