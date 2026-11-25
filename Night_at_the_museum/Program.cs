@@ -4,7 +4,9 @@ internal class Program
 {
     private static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        Console.WriteLine("Hello, Group 1!");
         
+        // Call on start menu
+
     }
 }
