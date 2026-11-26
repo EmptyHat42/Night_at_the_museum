@@ -10,10 +10,12 @@ public class Art
 
     public string Title {get; set;}
     public Artwork Painting {get; set;}
+    public string Artist {get; set;}
 
-    public Art(string title, Artwork painting)
+    public Art(string title, Artwork painting, string artist)
     {
         this.Title = title;
         this.Painting = painting;
+        this.Artist = artist;
     }
 }
