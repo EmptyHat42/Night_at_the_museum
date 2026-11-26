@@ -5,7 +5,23 @@ namespace Night_at_the_museum.Tests;
 
 public class ArtTests
 {
-    
+    /*    [Fact] public void Rooms_AddRoomShouldNotDuplicate() //Vi kollar så att man inte kan spara dubletter av rum
+    {
+        //Arrange - Skapar rum-objekten
+        Room entrance = new Room("Entré");
+        Room corridor = new Room("Korridor");
+
+        //Act - Försöker lägga till samma rum två gånger
+        entrance.AddRoom(corridor);
+        entrance.AddRoom(corridor);
+
+        //Assert - Kollar så att listan bara innehåller ett rum.
+        Assert.Single(entrance.AdjacentRooms); 
+        
+    }
+    */
+
+
 
 
     /////////////////////////////////////////////////////////////////////////////

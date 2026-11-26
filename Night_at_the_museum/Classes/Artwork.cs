@@ -6,7 +6,7 @@ public class Artwork
 {
     // Only objects for ascii art //
 
-    private string Art {get; set;}
+    public string Art {get; set;}
 
     public Artwork(string art)
     {
