@@ -1,4 +1,5 @@
 using System;
+using Night_at_the_museum.Classes;
 
 namespace Night_at_the_museum.Tests;
 
@@ -18,11 +19,11 @@ public class RoomTests
         Assert.Equal(5, result);
         //Svaret ska bli 5 eftersom 2+3=5
     }
-    
+
     [Fact]
     public void Rooms_BothRoomsShouldBeAddedToList() //Vi kollar så att rum läggs till i lista och att man kan gå åt båda hållen
     {
-        
+
         //Arrange - Skapar rum-objekten
         Room entrance = new Room("Entré");
         Room corridor = new Room("Korridor");
@@ -33,10 +34,11 @@ public class RoomTests
         //Assert - Kollar att kopplingen har skapats åt båda hållen (man kan gå fram och tillbaka)
         Assert.Contains(corridor, entrance.AdjacentRooms);
         Assert.Contains(entrance, corridor.AdjacentRooms);
-        
+
     }
-    
-    [Fact] public void Rooms_AddRoomShouldNotDuplicate() //Vi kollar så att man inte kan spara dubletter av rum
+
+    [Fact]
+    public void Rooms_AddRoomShouldNotDuplicate() //Vi kollar så att man inte kan spara dubletter av rum
     {
         //Arrange - Skapar rum-objekten
         Room entrance = new Room("Entré");
@@ -47,8 +49,23 @@ public class RoomTests
         entrance.AddRoom(corridor);
 
         //Assert - Kollar så att listan bara innehåller ett rum.
-        Assert.Single(entrance.AdjacentRooms); 
-        
+        Assert.Single(entrance.AdjacentRooms);
+
     }
 
+    [Fact]
+    public void AddArt_NoDuplicateArt()
+    {
+        // Arrange
+        Room testRoom = new Room("Test Room");
+        Artwork monaLisaPic = new Artwork("TEST");
+        Art monaLisa = new Art("Mona Lisa", monaLisaPic, "Leo");
+
+        // Act
+        testRoom.AddArt(monaLisa);
+        testRoom.AddArt(monaLisa);
+
+        // Assert
+        Assert.Single(testRoom.ArtInRoom);
+    }
 }
