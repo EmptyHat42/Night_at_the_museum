@@ -9,13 +9,15 @@ public class Art
     // Constructor - Title, Description, Author, Connect image from Artwork //
 
     public string Title {get; set;}
-    public Artwork Painting {get; set;}
+    public Artwork Artwork {get; set;}
     public string Artist {get; set;}
+    public string Description {get; set;}
 
-    public Art(string title, Artwork painting, string artist)
+    public Art(string title, Artwork artwork, string artist, string description)
     {
         this.Title = title;
-        this.Painting = painting;
+        this.Artwork = artwork;
         this.Artist = artist;
+        this.Description = description;
     }
 }
