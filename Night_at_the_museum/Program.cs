@@ -11,7 +11,8 @@ internal class Program
 
         // Här ska man anropa Menyn
 
-        Museum.blueRoom.PrintAdjacentRooms(); //Skriver ut en lista med rummets anknytningar.
+        Room currentRoom = Museum.BlueRoom; //Ändra rum här för att se en annan lista.
+        currentRoom.PrintAdjacentRooms(); //Skriver ut en lista med rummets anknytningar.
         
         Console.ReadKey();
     }
