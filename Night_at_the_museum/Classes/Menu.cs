@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using Night_at_the_museum.Classes;
 
-namespace Night_at_the_museum;
+namespace Night_at_the_museum.Classes;
 
 public class Menu
 {
