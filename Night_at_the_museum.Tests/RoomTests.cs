@@ -6,21 +6,6 @@ namespace Night_at_the_museum.Tests;
 public class RoomTests
 {
     [Fact]
-    public void Add_ShouldReturnCorrectSum() //Ett fungerande test som ej ska behållas
-    {
-        //Arrange
-        int a = 2;
-        int b = 3;
-
-        //Act
-        int result = Room.Add(a, b);
-
-        //Assert
-        Assert.Equal(5, result);
-        //Svaret ska bli 5 eftersom 2+3=5
-    }
-
-    [Fact]
     public void Rooms_BothRoomsShouldBeAddedToList() //Vi kollar så att rum läggs till i lista och att man kan gå åt båda hållen
     {
 
@@ -58,12 +43,12 @@ public class RoomTests
     {
         // Arrange
         Room testRoom = new Room("Test Room");
-        Artwork monaLisaPic = new Artwork("TEST");
-        Art monaLisa = new Art("Mona Lisa", monaLisaPic, "Leo");
+        
+        Art dogs = new Art("Dogs playing poker", Artwork.dogsPlayingPoker, "Cassius Marcellus Coolidge", "Test Description");
 
         // Act
-        testRoom.AddArt(monaLisa);
-        testRoom.AddArt(monaLisa);
+        testRoom.AddArt(dogs);
+        testRoom.AddArt(dogs);
 
         // Assert
         Assert.Single(testRoom.ArtInRoom);
