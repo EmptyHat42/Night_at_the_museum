@@ -7,6 +7,10 @@ internal class Program
     {
         Console.WriteLine("Hello, Group 1!");
 
+        Console.WriteLine(Artwork.dogsPlayingPoker.Art);
+        Console.WriteLine(Artwork.dogsPlayingPoker.WindowSize());
+        Console.ReadKey();
+
         Museum.CreateRoomConnections(); //Skapar vägarna mellan alla rummen.
 
         // Här ska man anropa Menyn

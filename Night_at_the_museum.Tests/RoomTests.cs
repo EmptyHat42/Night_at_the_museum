@@ -43,12 +43,12 @@ public class RoomTests
     {
         // Arrange
         Room testRoom = new Room("Test Room");
-        Artwork monaLisaPic = new Artwork("TEST");
-        Art monaLisa = new Art("Mona Lisa", monaLisaPic, "Leo");
+        
+        Art dogs = new Art("Dogs playing poker", Artwork.dogsPlayingPoker, "Cassius Marcellus Coolidge", "Test Description");
 
         // Act
-        testRoom.AddArt(monaLisa);
-        testRoom.AddArt(monaLisa);
+        testRoom.AddArt(dogs);
+        testRoom.AddArt(dogs);
 
         // Assert
         Assert.Single(testRoom.ArtInRoom);
