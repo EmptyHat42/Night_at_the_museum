@@ -37,9 +37,15 @@ public class Room
     //Skriver ut en lista med anknutna rum
     public void PrintAdjacentRooms()
     {
-        foreach(Room room in AdjacentRooms)
+        //For-loop listar rummen med hjälp av indexnumret. Skrivs ut med indexnumret + 1 för korrekt nummergivning.
+        for (int i = 0; i < AdjacentRooms.Count; i++)
+        {
+            Console.WriteLine($"{i+1}. {AdjacentRooms[i].Name}");
+        }
+        //Förra metoden. Ska sannolikt bara raderas
+        /*foreach(Room room in AdjacentRooms)
         {
             Console.WriteLine(room.Name);
-        }
+        }*/
     }
 }

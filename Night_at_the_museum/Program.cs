@@ -11,10 +11,16 @@ internal class Program
 
         // Här ska man anropa Menyn
 
-        Room currentRoom = Museum.Entrance; //Ändra rum här för att se en annan lista.
+        Room currentRoom = Museum.BlueRoom; //Ändra rum här för att se en annan lista.
         //currentRoom.PrintAdjacentRooms(); //Skriver ut en lista med rummets anknytningar.
 
-        Menu.StartMenu(currentRoom);
+        currentRoom = Nav.ChangeRoom(currentRoom); //Uppdaterar currentRoom till ChangeRooms returvärde.
+
+        Console.WriteLine("Om du ser denna är du tillbaka i program.cs din idiot");
+        Console.WriteLine($"Du är i {currentRoom.Name}");
+        Console.ReadKey();
+
+        //Menu.StartMenu(currentRoom);
         
         // Call on start menu
 
