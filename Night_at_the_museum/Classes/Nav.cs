@@ -13,17 +13,19 @@ public static class Nav
             Console.WriteLine();
 
             //Skriver ut en numrerad rumslista.
-            Console.WriteLine("Which room would you like to go to? ");
+            Console.WriteLine("Which room would you like to go to?");
+
             currentRoom.PrintAdjacentRooms();
-            Console.WriteLine("Press 0 to return to menu.");
+            Console.WriteLine("\n0: Return to menu.");
             
             int choice = UserInput();
-            Console.WriteLine($"You pressed {choice}");
 
             if(choice >= 1 && choice <= currentRoom.AdjacentRooms.Count) //choice får inte vara mindre eller större än listan
             {
                 //Uppdaterar currentroom med användarens val
                 currentRoom = currentRoom.AdjacentRooms[choice - 1]; //måste ta -1 för att listor börjar på 0
+                
+                //Om man vill testa att stanna i Nav och gå runt i hela museet kan man kommentera ut denna
                 return currentRoom;
             }
             else if(choice == 0) 
@@ -40,14 +42,15 @@ public static class Nav
     }
     private static int UserInput()
     {
-        Console.Write("Press a key: ");
+        Console.WriteLine("\nPress a key to make your choice: ");
         char key = Console.ReadKey(true).KeyChar;
 
+        //Returnerar int choice om key går att konvertera till int
         if(int.TryParse(key.ToString(), out int choice))
         {
             return choice;
         }
-        //Om userinput ej går att konvertera till int så returneras -1 istället
+        //Om userinput ej går att konvertera till int så returneras -1 istället. -1 räknas kommer att räknas som invalid key.
         return -1; 
     }
 

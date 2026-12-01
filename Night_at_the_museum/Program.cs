@@ -9,28 +9,19 @@ internal class Program
         Console.WriteLine("Hello, Group 1!");
         Museum.CreateRoomConnections(); //Skapar vägarna mellan alla rummen.
 
-        // Här ska man anropa Menyn
+        Room currentRoom = Museum.Entrance; //Vi börjar i entrén.
 
-        Room currentRoom = Museum.BlueRoom; //Ändra rum här för att se en annan lista.
-        //currentRoom.PrintAdjacentRooms(); //Skriver ut en lista med rummets anknytningar.
+        //Uppdaterar currentRoom till ChangeRooms returvärde.
+        //Denna bör ju ligga inuti Menu-klassen sen
+        currentRoom = Nav.ChangeRoom(currentRoom);
 
-        currentRoom = Nav.ChangeRoom(currentRoom); //Uppdaterar currentRoom till ChangeRooms returvärde.
+        //Här ser vi att currentRoom har fått ett nytt värde trots att vi är tillbaka i program.cs
+        Console.WriteLine($"Om du ser denna är du tillbaka i program.cs och du står i {currentRoom.Name}");
 
-        Console.WriteLine("Om du ser denna är du tillbaka i program.cs din idiot");
-        Console.WriteLine($"Du är i {currentRoom.Name}");
+        Console.WriteLine("Press any button to leave the museum.");
         Console.ReadKey();
 
         //Menu.StartMenu(currentRoom);
-        
-        // Call on start menu
 
-        /*Console.WriteLine(Artwork.dogsPlayingPoker.Art);
-        Console.WriteLine(Artwork.dogsPlayingPoker.WindowSize());
-        Console.ReadKey();*/
-
-        
-        
-        
-        //Console.ReadKey();
     }
 }
