@@ -39,14 +39,15 @@ public static class Menu
 
             char choice = Console.ReadKey(true).KeyChar;
 
-            switch (choice){
+            switch (choice)
+            {
 
                 case '1':
                     RoomMenu(currentRoom);
                     exit = true; //borde se till att man inte får startmenyn igen efter man avslutat inne i de andra metoderna.
                     break;
                 case '2':
-                    exit = true;
+                    exit = ExitProgram();
                     break;
                 default:
                     Console.Clear();
@@ -65,40 +66,72 @@ public static class Menu
         {
             Console.Clear();
             Console.WriteLine($"You are in {currentRoom.Name}");
+            bool noArt = currentRoom.ArtInRoom.Count == 0;
 
-            if (currentRoom.ArtInRoom.Count == 0)
+            if (noArt)
             {
-                Console.WriteLine("I detta rummet visas ingen konst");
+                Console.WriteLine("There is no art in this room");
             }
             else
             {
-                Console.WriteLine($"Det här rummet har {currentRoom.ArtInRoom.Count} stycken konstverk."); //(kanske mer specifikt) (kanske lägga stil på konst i art)
+                Console.WriteLine($"This room is displaying {currentRoom.ArtInRoom.Count} piece(s) of art."); //(kanske mer specifikt) (kanske lägga stil på konst i art)
             }
 
-            Console.WriteLine("Vad vill du göra: ");
+            Console.WriteLine("What do you want to do: ");
 
-            Console.WriteLine("1. Gå till ett annat rum \n2. Avsluta");
+            Console.WriteLine("1. Move to another room");
+            if (noArt)
+            {
+                Console.WriteLine("2. Exit museum");
+            }
+            else
+            {
+                Console.WriteLine("2. Look at the art \n3. Exit museum");
+            }
 
             char choice = Console.ReadKey(true).KeyChar;
 
             switch (choice)
             {
                 case '1':
+                    Console.Clear();
                     NavigationMenu(currentRoom);
                     break;
 
                 case '2':
-                    Console.Clear();
-                    Console.WriteLine("Är du säker på att du vill avsluta? \n1. Ja \n2. Nej");
-                    choice = Console.ReadKey(true).KeyChar;
-                    if (choice == '1')
+                    if (noArt)
                     {
-                        exit = true;
+                        exit = ExitProgram();
+                        /*Console.WriteLine("Are you sure you want to quit? \n1. Yes \n2. No");
+                        choice = Console.ReadKey(true).KeyChar;
+                        if (choice == '1')
+                        {
+                            exit = true;
+                        }*/
+                    }
+                    else
+                    {
+                        ArtworkMenu(currentRoom);
+                    }
+                    break;
+
+                case '3':
+                    if (!noArt)
+                    {
+                        exit = ExitProgram();
+                    }
+                    else
+                    {
+                        Console.Clear();
+                        Console.WriteLine("! Invalid input !");
+                        Thread.Sleep(1000);
                     }
                     break;
 
                 default:
-                    Console.WriteLine("Inkorrekt inmatning"); //Smartare text sen
+                    Console.Clear();
+                    Console.WriteLine("! Invalid input !"); //Smartare text sen
+                    Thread.Sleep(1000);
                     break;
             }
 
@@ -109,11 +142,10 @@ public static class Menu
         }
     }
 
-    public static int NavigationMenu(Room currentRoom)
+    public static Room NavigationMenu(Room currentRoom)
     {
-        int choice = 0; //Fast input och massa skit some händer.
-
-        return choice;
+        
+        return currentRoom;
     }
 
 
@@ -136,9 +168,23 @@ public static class Menu
         return artwork;
     }
 
+    public static bool ExitProgram()
+    {
+        Console.Clear();
+        bool exit = false;
+        Console.WriteLine("Are you sure you want to quit? \n1. Yes \n2. No");
+        char choice = Console.ReadKey(true).KeyChar;
+        if (choice == '1')
+        {
+            exit = true;
+            Console.WriteLine("\nExiting museum...");
+            Thread.Sleep(1500);
+        }
+        
+        return exit;
+    }
 
-
-
+    
     // Instructions on how to navigate in the museum
     // Show what room you're in - Connect to navigation and artwork
     // Option to either change room or look at art
@@ -163,4 +209,8 @@ public static class Menu
     // ?? Method - Show artwork ?? //
     // ?? Method - navigation menu? opens list, change object ?? //
     // ?? menu - pick room - green room - call green room - get list for adjacent rooms and artwork in green room ?? //
+
+
 }
+
+
