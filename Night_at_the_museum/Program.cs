@@ -6,6 +6,9 @@ internal class Program
     private static void Main(string[] args)
     {
         Console.WriteLine("Hello, Group 1!");
+        Menu.StartMenu();
+        
+        // Call on start menu
 
         Console.WriteLine(Artwork.dogsPlayingPoker.Art);
         Console.WriteLine(Artwork.dogsPlayingPoker.WindowSize());
