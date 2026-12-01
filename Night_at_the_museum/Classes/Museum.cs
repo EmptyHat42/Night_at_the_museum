@@ -6,14 +6,14 @@ namespace Night_at_the_museum.Classes;
 public static class Museum
 {
     //Här skapas alla rum i museet. Name är det enda attributet som anges.
-    public static Room Entrance = new Room("Entre");
-    public static Room Corridor = new Room("Korridor");
-    public static Room GreenRoom = new Room("Gröna rummet");
-    public static Room RedRoom = new Room("Röda rummet");
-    public static Room BlueRoom = new Room("Blå rummet");
-    public static Room PurpleRoom = new Room("Lila rummet");
-    public static Room BlackRoom = new Room("Svarta rummet");
-    public static Room WhiteRoom = new Room("Vita rummet");
+    public static Room Entrance = new Room("Entrance");
+    public static Room Corridor = new Room("Corridor");
+    public static Room GreenRoom = new Room("Green room");
+    public static Room RedRoom = new Room("Red room");
+    public static Room BlueRoom = new Room("Blue room");
+    public static Room PurpleRoom = new Room("Purple room");
+    public static Room BlackRoom = new Room("Black room");
+    public static Room WhiteRoom = new Room("White room");
 
     //I den här metoden kopplas de olika rummen samman.
     public static void CreateRoomConnections()
@@ -30,7 +30,6 @@ public static class Museum
     }
 
     // Method to create all Art
-
     public static Art DogsPlayingPoker = new Art(
         "Dogs Playing Poker",
         Artwork.dogsPlayingPoker,
@@ -98,4 +97,18 @@ public static class Museum
         "Ascii art of the pokémon Venusaur from the popular videogame series Pokémon."
     );
 
+    public static void AddArtToRoom()
+    {
+        WhiteRoom.AddArt(MonaLisa);
+        PurpleRoom.AddArt(DogsPlayingPoker);
+        PurpleRoom.AddArt(SundayAfternoon);
+        PurpleRoom.AddArt(CafeTerraceAtNight);
+        PurpleRoom.AddArt(TripleSelfPortrait);
+        BlueRoom.AddArt(TheLastSupper);
+        RedRoom.AddArt(Bulbasaur);
+        RedRoom.AddArt(Ivysaur);
+        RedRoom.AddArt(Venusaur);
+        GreenRoom.AddArt(ApertureLaboratories);
+        GreenRoom.AddArt(CompanionCube);
+    }
 }
