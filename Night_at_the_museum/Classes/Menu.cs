@@ -33,7 +33,7 @@ public static class Menu
             Do you wish to proceed and begin your visit to the museum?
 
             Press (1) for yes
-            Press (2) for no. This will also exit the game.
+            Press (0) for no. This will also exit the game.
             """;
             Console.WriteLine(welcomeMessage);
 
@@ -46,7 +46,7 @@ public static class Menu
                     RoomMenu(currentRoom);
                     exit = true; //borde se till att man inte får startmenyn igen efter man avslutat inne i de andra metoderna.
                     break;
-                case '2':
+                case '0':
                     exit = ExitProgram();
                     break;
                 default:
@@ -65,7 +65,7 @@ public static class Menu
         while (!exit)
         {
             Console.Clear();
-            Console.WriteLine($"You are in {currentRoom.Name}");
+            Console.WriteLine($"You are currently in: {currentRoom.Name}");
             bool noArt = currentRoom.ArtInRoom.Count == 0;
 
             if (noArt)
@@ -95,19 +95,13 @@ public static class Menu
             {
                 case '1':
                     Console.Clear();
-                    NavigationMenu(currentRoom);
+                    currentRoom = Nav.ChangeRoom(currentRoom);
                     break;
 
                 case '2':
                     if (noArt)
                     {
                         exit = ExitProgram();
-                        /*Console.WriteLine("Are you sure you want to quit? \n1. Yes \n2. No");
-                        choice = Console.ReadKey(true).KeyChar;
-                        if (choice == '1')
-                        {
-                            exit = true;
-                        }*/
                     }
                     else
                     {
@@ -134,11 +128,6 @@ public static class Menu
                     Thread.Sleep(1000);
                     break;
             }
-
-            //Kan göra val, skickas till andra metoder och tillbaka hit utan att avbryta while
-            //Något specifikt val får avsluta while. 
-            //Lämna rum, se på konst, avsluta spel
-            //ArtworkMenu(currentRoom);
         }
     }
 
