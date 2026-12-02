@@ -111,4 +111,10 @@ public static class Museum
         GreenRoom.AddArt(ApertureLaboratories);
         GreenRoom.AddArt(CompanionCube);
     }
+
+    public static void BuildMuseum()
+    {
+        CreateRoomConnections();
+        AddArtToRoom();
+    }
 }
