@@ -39,7 +39,8 @@ public static class Menu
 
             char choice = Console.ReadKey(true).KeyChar;
 
-            switch (choice){
+            switch (choice)
+            {
 
                 case '1':
                     RoomMenu(currentRoom);
@@ -59,7 +60,7 @@ public static class Menu
 
     public static void RoomMenu(Room currentRoom) //blir det väl typ? Om jag inte tänker helknas
     {
-        
+
         bool exit = false;
         while (!exit)
         {
@@ -130,12 +131,38 @@ public static class Menu
         }
     }
 
-    public static string ShowArtwork() //Denna kanske ska ligga inne i Art eller Room
+    public static void ShowArtwork(Art art) //Denna kanske ska ligga inne i Art eller Room
     {
-        string artwork = "Här får man väl lägga til ascii art på något vis?"; //Kanske att det är public Art ShowArtwork eller nåt annat spännande...
-        return artwork;
+        Console.Clear();
+        ShowBorder(art.Artwork.Art, '#');
+        string fullDescription = $"""
+        Title: {art.Title}
+        Artist: {art.Artist}
+        Description: {art.Description}
+        """;
+        ShowBorder(fullDescription, '¤');
+        ShowBorder("Press any key to go back to the room.", '-');
     }
 
+
+    public static void ShowBorder(string content, char symbol)
+    {
+        // Splits the string line by line in case of multiline strings or raw string literals
+        // Checks which string in the array is the longest and saves it in Width
+        // Environment.NewLine is instead of '\n' just in case of different OS
+        int Width = content.Split(Environment.NewLine).Max(line => line.Length);
+        // Make the border 6 lines longer than the longest string to account for 2 spaces and 4 symbols
+        string textBorder = new string(symbol, Width + 4);
+
+        Console.WriteLine($"{textBorder}");
+        // Split again and print line by line together with borders
+        foreach (string line in content.Split(Environment.NewLine))
+        {
+            Console.WriteLine($"{symbol} {line.PadRight(Width)} {symbol}");
+        }
+
+        Console.WriteLine($"{textBorder}\n");
+    }
 
 
 
