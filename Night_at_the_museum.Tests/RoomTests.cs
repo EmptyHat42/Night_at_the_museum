@@ -53,4 +53,18 @@ public class RoomTests
         // Assert
         Assert.Single(testRoom.ArtInRoom);
     }
+
+    [Fact]
+    public void Rooms_RoomShouldHaveCorrectName()
+    {
+        //Arrange
+        string name = "Partyrummet!";
+        
+        // Act
+        Room PartyRoom = new Room(name);
+
+        //Assert
+        Assert.Equal(name, PartyRoom.Name);
+
+    }
 }

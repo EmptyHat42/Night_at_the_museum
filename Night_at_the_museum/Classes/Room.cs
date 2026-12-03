@@ -4,9 +4,6 @@ namespace Night_at_the_museum.Classes;
 
 public class Room
 {
-    // ?? Method - Show artwork ?? //
-    // ?? Method - navigation menu? opens list, change object ?? //
-
     public string Name { get; set;}
     public List<Room> AdjacentRooms { get; } = new();
     public List<Art> ArtInRoom { get; } = new();

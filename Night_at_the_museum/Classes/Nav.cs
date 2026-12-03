@@ -10,18 +10,18 @@ public static class Nav
         while (true){
             Console.Clear();
 
-           string roomChoice = $"""
-           
-           You are currently in: {currentRoom.Name}
+            string roomChoice = $"""
+            
+            You are currently in: {currentRoom.Name}
 
-           Which room would you like to got to?
+            Which room would you like to got to?
 
-           {currentRoom.PrintAdjacentRooms() /*Skriver ut en numrerad rumslista.*/}
-           0. Return to menu.
+            {currentRoom.PrintAdjacentRooms() /*Skriver ut en numrerad rumslista.*/}
+            0. Return to menu.
 
-           """;
+            """;
 
-           Menu.ShowBorder(roomChoice, '|');
+            Menu.ShowBorder(roomChoice, '|');
             
             int choice = UserInput();
 
