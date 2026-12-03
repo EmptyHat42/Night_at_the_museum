@@ -46,10 +46,15 @@ public class Room
         {
             Console.WriteLine($"{i+1}. {AdjacentRooms[i].Name}");
         }
-        //Förra metoden. Ska sannolikt bara raderas
-        /*foreach(Room room in AdjacentRooms)
+    }
+
+    //Samma typ av metod fast för listan med Art. 
+    public void PrintArtInRoom()
+    {
+        
+        for (int i = 0; i < ArtInRoom.Count; i++)
         {
-            Console.WriteLine(room.Name);
-        }*/
+            Console.WriteLine($"{i+1}. {ArtInRoom[i].Title}");
+        }
     }
 }
