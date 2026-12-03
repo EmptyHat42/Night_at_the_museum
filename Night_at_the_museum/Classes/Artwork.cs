@@ -25,13 +25,13 @@ public class Artwork
     // Environment.NewLine is instead of '\n' just in case of different OS
     public int Height => Art.Split(Environment.NewLine).Length;
        
-    public string WindowSize()
+    public string WindowSize(Artwork currentArt)
     {
         return $"""
 For the best viewing experience,
 please make sure the terminal window size is set to more than:
-Width:  {Width + 5} columns
-Height: {Height + 5} rows
+Width:  {currentArt.Width + 5} columns
+Height: {currentArt.Height + 5} rows
 
 Press any key to view the artwork.
 """;
