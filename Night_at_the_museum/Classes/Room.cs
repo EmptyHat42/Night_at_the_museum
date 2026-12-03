@@ -21,8 +21,10 @@ public class Room
 
     public void AddArt(Art art)
     {
-        // You will add art to a list here
-        ArtInRoom.Add(art);
+        if (!ArtInRoom.Contains(art))
+        {
+            ArtInRoom.Add(art);
+        }
         
     }
     public void AddRoom(Room room)

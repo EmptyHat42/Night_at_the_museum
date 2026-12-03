@@ -123,16 +123,18 @@ public static class Menu
         while (true)
         {
             Console.Clear();
-            Console.Write("\x1b[3J\x1b[2J\x1b[H"); //Artworks är för stora och sparas ovanför konsolfönstret. Detta fixar.
             Console.WriteLine("Which artwork would you like to look at?");
             currentRoom.PrintArtInRoom();
             Console.WriteLine("0. Return");
 
             int choice = Nav.UserInput();
 
-             if(choice >= 1 && choice <= currentRoom.ArtInRoom.Count)
+            if(choice >= 1 && choice <= currentRoom.ArtInRoom.Count)
             {
-                ShowArtwork(currentRoom.ArtInRoom[choice - 1]);
+                Art currentArt = currentRoom.ArtInRoom[choice - 1];
+                Artwork.WindowSize(currentArt.Artwork);
+                Console.ReadKey(true);
+                ShowArtwork(currentArt);
             }
             else if(choice == 0)
             {
@@ -147,10 +149,10 @@ public static class Menu
         }
     }
 
-    public static void ShowArtwork(Art currentArt) //Denna kanske ska ligga inne i Art eller Room
+    // Shows Art objects.
+    public static void ShowArtwork(Art currentArt)
     {
         Console.Clear();
-        Console.Write("\x1b[3J\x1b[2J\x1b[H"); //Artworks är för stora och sparas ovanför konsolfönstret. Detta fixar.
         ShowBorder(currentArt.Artwork.Art, '#');
         string fullDescription = $"""
         Title: {currentArt.Title}
