@@ -75,7 +75,7 @@ public static class Menu
             // Ternary operators hanterar de olika versionerna som kan bli beroende om det finns konstverk i rummet eller inte.
             string menu = $""" 
             
-            You are currently in {currentRoom.Name}
+            You are currently in: {currentRoom.Name}
             {(noArt
                 ? "There is no art in this room"
                 : $"This room is displaying {currentRoom.ArtInRoom.Count} piece(s) of art."
