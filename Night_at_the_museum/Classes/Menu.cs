@@ -37,6 +37,8 @@ public static class Menu
 
             """;
             ShowBorder(welcomeMessage, '|');
+            /* Detta är återkommande genom koden! Skapar en multi line och sparar i en string som jag sedan skickar in i
+            ShowBorder för att kunna sätta en ram på! */
 
             //Använder metod för input med felhantering och minskar repeterad kod. 
             int choice = Nav.UserInput();
@@ -54,14 +56,15 @@ public static class Menu
                 default:
                     InvalidInput();
                     break;
+
             }
         }
 
     }
 
-    public static void RoomMenu(Room currentRoom) 
+    private static void RoomMenu(Room currentRoom) 
     {
-
+        
         bool exit = false;
         while (!exit)
         {
@@ -69,7 +72,6 @@ public static class Menu
             
             bool noArt = currentRoom.ArtInRoom.Count == 0;
 
-            //Skapar en multi line string med menyn för att kunna sätta en border runt. 
             // Ternary operators hanterar de olika versionerna som kan bli beroende om det finns konstverk i rummet eller inte.
             string menu = $""" 
             
@@ -86,7 +88,7 @@ public static class Menu
             {(noArt
                 ? "0. Exit museum."
                 : $"2. Look at the art {Environment.NewLine}{Environment.NewLine}0. Exit museum."
-                //Använder environment.Newline precis som i ShowBorder för radbrytning, \n fungerade inte på rätt sätt. 
+                //Använder environment.Newline precis som i ShowBorder metoden för radbrytning, \n fungerade inte på rätt sätt. 
             )}
 
             """;
@@ -103,7 +105,7 @@ public static class Menu
                     break;
 
                 case 2:
-                    
+                    // Ser till att man inte tittar på tomma väggar om man klickar på 2 i ett rum utan konst!
                     if (noArt)
                     {
                         InvalidInput();
@@ -124,7 +126,7 @@ public static class Menu
     }
 
 
-    public static void ArtworkMenu(Room currentRoom)
+    private static void ArtworkMenu(Room currentRoom)
     {
         
         while (true)
@@ -138,12 +140,12 @@ public static class Menu
             {currentRoom.PrintArtInRoom()} 
             0. Return
 
-            """; //Klarar inte av att köra metoden
+            """; 
             
             ShowBorder(artMenu, '|');
 
             int choice = Nav.UserInput();
-
+            //Samma som Oskar byggt i Nav
             if(choice >= 1 && choice <= currentRoom.ArtInRoom.Count)
             {
                 ShowArtwork(currentRoom.ArtInRoom[choice - 1]);
@@ -160,7 +162,7 @@ public static class Menu
         }
     }
 
-    public static void ShowArtwork(Art currentArt) //Denna kanske ska ligga inne i Art eller Room
+    private static void ShowArtwork(Art currentArt)
     {
         Console.Clear();
         ShowBorder(currentArt.Artwork.Art, '#');
@@ -174,7 +176,7 @@ public static class Menu
         Console.ReadKey(true);
     }
 
-
+    //public för ShowBorders används i Nav. 
     public static void ShowBorder(string content, char symbol)
     {
         // Splits the string line by line in case of multiline strings or raw string literals
@@ -193,11 +195,24 @@ public static class Menu
 
         Console.WriteLine($"{textBorder}\n");
     }
-    public static bool ExitProgram()
+
+    //Så det alltid ser samma ut när man vill avsluta programmet.
+    private static bool ExitProgram()
     {
         Console.Clear();
         bool exit = false;
-        Console.WriteLine("Are you sure you want to quit? \n1. Yes \n2. No");
+        string exitChoice = """ 
+
+        Are you sure you want to quit? 
+        
+        1. Yes.
+        
+        2. No.
+
+        """;
+        
+        ShowBorder(exitChoice, '|');
+
         int choice = Nav.UserInput();
         if (choice == 1)
         {
@@ -215,7 +230,7 @@ public static class Menu
         ShowBorder($"Invalid key. Press any key to try again.", '-');
         Console.ReadKey();
     }
-
+    //public för att den används i nav. Gjorde metod för att Invalid input skulle vara enhetligt och minska repeterad kod. 
 }
 
 
