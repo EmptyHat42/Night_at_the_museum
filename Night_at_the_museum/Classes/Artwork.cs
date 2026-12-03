@@ -6,8 +6,6 @@ namespace Night_at_the_museum.Classes;
 
 public class Artwork
 {
-    // Only objects for ascii art //
-
     public string Art {get;}
 
     private Artwork(string art)
@@ -25,9 +23,10 @@ public class Artwork
     // Environment.NewLine is instead of '\n' just in case of different OS
     public int Height => Art.Split(Environment.NewLine).Length;
        
-    public string WindowSize(Artwork currentArt)
+    public static void WindowSize(Artwork currentArt)
     {
-        return $"""
+        Console.Clear();
+        string sizePrompt = $"""
 For the best viewing experience,
 please make sure the terminal window size is set to more than:
 Width:  {currentArt.Width + 5} columns
@@ -35,6 +34,7 @@ Height: {currentArt.Height + 5} rows
 
 Press any key to view the artwork.
 """;
+        Menu.ShowBorder(sizePrompt, '¤');
     }
 
     public static readonly Artwork dogsPlayingPoker = new Artwork(

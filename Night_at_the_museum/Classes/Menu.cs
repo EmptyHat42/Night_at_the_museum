@@ -146,7 +146,10 @@ public static class Menu
 
             if(choice >= 1 && choice <= currentRoom.ArtInRoom.Count)
             {
-                ShowArtwork(currentRoom.ArtInRoom[choice - 1]);
+                Art currentArt = currentRoom.ArtInRoom[choice - 1];
+                Artwork.WindowSize(currentArt.Artwork);
+                Console.ReadKey(true);
+                ShowArtwork(currentArt);
             }
             else if(choice == 0)
             {
@@ -160,7 +163,8 @@ public static class Menu
         }
     }
 
-    public static void ShowArtwork(Art currentArt) //Denna kanske ska ligga inne i Art eller Room
+    // Shows Art objects.
+    public static void ShowArtwork(Art currentArt)
     {
         Console.Clear();
         ShowBorder(currentArt.Artwork.Art, '#');
