@@ -34,25 +34,42 @@ public static class Museum
         "Dogs Playing Poker",
         Artwork.dogsPlayingPoker,
         "Cassius Marcellus Coolidge",
-        "Oil painting of dogs sitting around a table playing poker. Made somewhere between 1894 and 1910.");
+        """
+        Oil painting of dogs sitting around a table playing poker.
+        Made somewhere between 1894 and 1910.
+        """
+        );
 
     public static Art MonaLisa = new Art(
         "Mona Lisa - La Gioconda (Monna Lisa)",
         Artwork.monaLisa,
         "Leonardo da Vinci",
-        "Oil painting of (presumably) Lisa del Giocondo. Made somewhere between 1503 and 1506."
+        """
+        Oil painting of (presumably) Lisa del Giocondo.
+        Made somewhere between 1503 and 1506.
+        """
     );
     public static Art TheLastSupper = new Art(
         "The Last Supper - Il Cenacolo (L'Ultima Cena)",
         Artwork.theLastSupper,
         "Leonardo da Vinci",
-        "Mural in the monestary of Santa Maria Delle Grazie in Milan, Italy, depicting Jesus and the 12 apostles at the last supper. Made somewhere between 1495-1498."
+        """
+        Mural in the monestary of Santa Maria Delle Grazie in Milan, Italy, 
+        depicting Jesus and the 12 apostles at the last supper. 
+        Made somewhere between 1495-1498.
+        """
     );
     public static Art SundayAfternoon = new Art(
-        "A Sunday Afternoon on the Island of La Grande Jatte - Un dimanche après-midi à l'Île de la Grande Jatte",
+        """
+        A Sunday Afternoon on the Island of La Grande Jatte -
+        Un dimanche après-midi à l'Île de la Grande Jatte
+        """,
         Artwork.sundayAfternoon,
         "Geroges Seurat",
-        "Oil painting depicting Parisians at a park near the river Seine. Made somewhere between 1884-1886."
+        """
+        Oil painting depicting Parisians at a park near the river Seine.
+        Made somewhere between 1884-1886.
+        """
     );
     public static Art CafeTerraceAtNight = new Art(
         "Café Terrace at Night - Café, le soir",
@@ -64,37 +81,55 @@ public static class Museum
         "Triple Self-Portrait",
         Artwork.tripleSelfPortrait,
         "Norman Rockwell",
-        "Oil painting depicting Norman Rockwell himself painting himself while looking at a mirror for reference. Made in 1960."
+        """
+        Oil painting depicting Norman Rockwell himself painting
+        himself while looking at a mirror for reference. Made in 1960.
+        """
     );
     public static Art ApertureLaboratories = new Art(
         "Aperture Laboratories Logo from Portal",
         Artwork.apertureLabs,
         "Mr Potato Man",
-        "Ascii art depicting the logo for the fictional company Aperture Laboratories from the videgame series Portal."
+        """
+        Ascii art depicting the logo for the fictional company
+        Aperture Laboratories from the videgame series Portal.
+        """
     );
     public static Art CompanionCube = new Art(
         "Weighted Companion Cube from Portal",
         Artwork.companionCube,
         "Mr Potato Man",
-        "Ascii art depicting the iconic Weighted Companion Cube from the videogame series Portal"
+        """
+        Ascii art depicting the iconic Weighted Companion Cube
+        from the videogame series Portal
+        """
     );
     public static Art Bulbasaur = new Art(
         "Pokémon 0001 Bulbasaur",
         Artwork.bulbasaur,
         "Mr Potato Man",
-        "Ascii art of the pokémon Bulbasaur from the popular videogame series Pokémon."
+        """
+        Ascii art of the pokémon Bulbasaur
+        from the popular videogame series Pokémon.
+        """
     );
     public static Art Ivysaur = new Art(
         "Pokemon 0002 Ivysaur",
         Artwork.ivysaur,
         "Mr Potato Man",
-        "Ascii art of the pokémon Ivysaur from the popular videogame series Pokémon."
+        """
+        Ascii art of the pokémon Ivysaur
+        from the popular videogame series Pokémon.
+        """
     );
     public static Art Venusaur = new Art(
         "Pokemon 0003 Venusaur",
         Artwork.ivysaur,
         "Mr Potato Man",
-        "Ascii art of the pokémon Venusaur from the popular videogame series Pokémon."
+        """
+        Ascii art of the pokémon Venusaur
+        from the popular videogame series Pokémon.
+        """
     );
 
     public static void AddArtToRoom()
