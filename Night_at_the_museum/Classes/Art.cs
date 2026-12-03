@@ -6,8 +6,6 @@ namespace Night_at_the_museum;
 
 public class Art
 {
-    // Constructor - Title, Description, Author, Connect image from Artwork //
-
     public string Title {get; set;}
     public Artwork Artwork {get; set;}
     public string Artist {get; set;}

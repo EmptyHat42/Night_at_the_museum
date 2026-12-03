@@ -148,7 +148,10 @@ public static class Menu
             //Samma som Oskar byggt i Nav
             if(choice >= 1 && choice <= currentRoom.ArtInRoom.Count)
             {
-                ShowArtwork(currentRoom.ArtInRoom[choice - 1]);
+                Art currentArt = currentRoom.ArtInRoom[choice - 1];
+                Artwork.WindowSize(currentArt.Artwork);
+                Console.ReadKey(true);
+                ShowArtwork(currentArt);
             }
             else if(choice == 0)
             {
