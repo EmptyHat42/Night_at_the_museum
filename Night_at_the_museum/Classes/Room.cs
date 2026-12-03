@@ -39,22 +39,27 @@ public class Room
     }
 
     //Skriver ut en lista med anknutna rum
-    public void PrintAdjacentRooms()
+    public string PrintAdjacentRooms()
     {
+        string roomList ="";
         //For-loop listar rummen med hjälp av indexnumret. Skrivs ut med indexnumret + 1 för korrekt nummergivning.
         for (int i = 0; i < AdjacentRooms.Count; i++)
         {
-            Console.WriteLine($"{i+1}. {AdjacentRooms[i].Name}");
+            roomList += $"{Environment.NewLine}{i+1}. {AdjacentRooms[i].Name}{Environment.NewLine}";
         }
+        //Använder environment.Newline precis som i ShowBorder för radbrytning, \n fungerade inte på rätt sätt. 
+        return roomList;
     }
 
     //Samma typ av metod fast för listan med Art. 
-    public void PrintArtInRoom()
+    public string PrintArtInRoom()
     {
-        
+        string artList = "";
         for (int i = 0; i < ArtInRoom.Count; i++)
         {
-            Console.WriteLine($"{i+1}. {ArtInRoom[i].Title}");
+            artList +=$"{Environment.NewLine}{i+1}. {ArtInRoom[i].Title}{Environment.NewLine}"; 
         }
+        //Samma här med Environment.NewLine
+        return artList;
     }
 }

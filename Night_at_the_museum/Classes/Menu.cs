@@ -9,10 +9,6 @@ namespace Night_at_the_museum.Classes;
 
 public static class Menu
 {
-    /*
-
-    */
-
     public static void StartMenu()
     {
         Room currentRoom = Museum.Entrance; //Vi börjar i entrén.
@@ -21,6 +17,7 @@ public static class Menu
         {
             Console.Clear();
             string welcomeMessage = $"""
+            
             Welcome to the museum!
 
             After this welcome message you will be able to explore
@@ -34,26 +31,28 @@ public static class Menu
             Try it now by making your first choice!
             Do you wish to proceed and begin your visit to the museum?
 
-            Press (1) for yes
-            Press (0) for no. This will also exit the game.
-            """;
-            Console.WriteLine(welcomeMessage);
+            1. Yes.
 
-            char choice = Console.ReadKey(true).KeyChar;
+            0. No.
+
+            """;
+            ShowBorder(welcomeMessage, '|');
+
+            //Använder metod för input med felhantering och minskar repeterad kod. 
+            int choice = Nav.UserInput();
 
             switch (choice)
             {
 
-                case '1':
-                    RoomMenu(currentRoom);
-                    exit = true; //borde se till att man inte får startmenyn igen efter man avslutat inne i de andra metoderna.
+                case 1:
+                    RoomMenu(currentRoom); 
+                    exit = true; //ser till att man inte får startmenyn igen efter man avslutat inne i de andra metoderna.
                     break;
-                case '0':
+                case 0:
                     exit = ExitProgram();
                     break;
                 default:
-                    Console.WriteLine("Invalid key. Press any key to try again.");
-                    Console.ReadKey();
+                    InvalidInput();
                     break;
             }
         }
@@ -67,50 +66,58 @@ public static class Menu
         while (!exit)
         {
             Console.Clear();
-            Console.WriteLine($"You are currently in: {currentRoom.Name}");
+            
             bool noArt = currentRoom.ArtInRoom.Count == 0;
 
-            if (noArt)
-            {
-                Console.WriteLine("There is no art in this room");
-            }
-            else
-            {
-                Console.WriteLine($"This room is displaying {currentRoom.ArtInRoom.Count} piece(s) of art.");
-            }
+            //Skapar en multi line string med menyn för att kunna sätta en border runt. 
+            // Ternary operators hanterar de olika versionerna som kan bli beroende om det finns konstverk i rummet eller inte.
+            string menu = $""" 
+            
+            You are currently in {currentRoom.Name}
+            {(noArt
+                ? "There is no art in this room"
+                : $"This room is displaying {currentRoom.ArtInRoom.Count} piece(s) of art."
+            )}
 
-            Console.WriteLine("What do you want to do: ");
+            What do you want to do: 
 
-            Console.WriteLine("1. Move to another room");
-            if (noArt)
-            {
-                Console.WriteLine("0. Exit museum");
-            }
-            else
-            {
-                Console.WriteLine("2. Look at the art \n0. Exit museum");
-            }
+            1. Move to another room
 
-            char choice = Console.ReadKey(true).KeyChar;
+            {(noArt
+                ? "0. Exit museum."
+                : $"2. Look at the art {Environment.NewLine}{Environment.NewLine}0. Exit museum."
+                //Använder environment.Newline precis som i ShowBorder för radbrytning, \n fungerade inte på rätt sätt. 
+            )}
+
+            """;
+
+            ShowBorder(menu, '|');
+
+            int choice = Nav.UserInput();
 
             switch (choice)
             {
-                case '1':
+                case 1:
                     Console.Clear();
                     currentRoom = Nav.ChangeRoom(currentRoom);
                     break;
 
-                case '2':
+                case 2:
+                    
+                    if (noArt)
+                    {
+                        InvalidInput();
+                        break;
+                    }
                     ArtworkMenu(currentRoom);
                     break;
 
-                case '0':
+                case 0:
                     exit = ExitProgram();
                     break;
 
                 default:
-                    Console.WriteLine("Invalid key. Press any key to try again.");
-                    Console.ReadKey();
+                    InvalidInput();
                     break;
             }
         }
@@ -119,13 +126,21 @@ public static class Menu
 
     public static void ArtworkMenu(Room currentRoom)
     {
-
+        
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Which artwork would you like to look at?");
-            currentRoom.PrintArtInRoom();
-            Console.WriteLine("0. Return");
+            
+            string artMenu = $""" 
+            
+            Choose an artwork to view:
+
+            {currentRoom.PrintArtInRoom()} 
+            0. Return
+
+            """; //Klarar inte av att köra metoden
+            
+            ShowBorder(artMenu, '|');
 
             int choice = Nav.UserInput();
 
@@ -142,8 +157,7 @@ public static class Menu
             }
             else
             {
-                Console.WriteLine("Invalid key. Press any key to try again.");
-                Console.ReadKey();
+                InvalidInput();
             }
 
         }
@@ -188,8 +202,8 @@ public static class Menu
         Console.Clear();
         bool exit = false;
         Console.WriteLine("Are you sure you want to quit? \n1. Yes \n2. No");
-        char choice = Console.ReadKey(true).KeyChar;
-        if (choice == '1')
+        int choice = Nav.UserInput();
+        if (choice == 1)
         {
             exit = true;
             Console.WriteLine("\nExiting museum...");
@@ -199,32 +213,12 @@ public static class Menu
         return exit;
     }
 
-    
-    // Instructions on how to navigate in the museum
-    // Show what room you're in - Connect to navigation and artwork
-    // Option to either change room or look at art
-    // Show adjecent rooms
-    // Show art - if exists
-    // Back to menu functionality
-
-    /*
-    1: Go north
-    2: Go south
-    3: Go east
-    4: Back to menu
-
-    1: Artwork 1
-    2: Artwork 2
-    3: Back to menu
-    */
-
-    // Close program option - Exit the museum - Are you sure?
-
-
-    // ?? Method - Show artwork ?? //
-    // ?? Method - navigation menu? opens list, change object ?? //
-    // ?? menu - pick room - green room - call green room - get list for adjacent rooms and artwork in green room ?? //
-
+    public static void InvalidInput()
+    {
+        Console.Clear();
+        ShowBorder($"Invalid key. Press any key to try again.", '-');
+        Console.ReadKey();
+    }
 
 }
 

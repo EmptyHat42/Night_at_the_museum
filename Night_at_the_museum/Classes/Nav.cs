@@ -9,14 +9,19 @@ public static class Nav
     {
         while (true){
             Console.Clear();
-            Console.WriteLine("You are currently in: " + currentRoom.Name);
-            Console.WriteLine();
 
-            //Skriver ut en numrerad rumslista.
-            Console.WriteLine("Which room would you like to go to?");
+           string roomChoice = $"""
+           
+           You are currently in: {currentRoom.Name}
 
-            currentRoom.PrintAdjacentRooms();
-            Console.WriteLine("\n0: Return to menu.");
+           Which room would you like to got to?
+
+           {currentRoom.PrintAdjacentRooms() /*Skriver ut en numrerad rumslista.*/}
+           0. Return to menu.
+
+           """;
+
+           Menu.ShowBorder(roomChoice, '|');
             
             int choice = UserInput();
 
@@ -35,14 +40,13 @@ public static class Nav
             }
             else
             {
-                Console.WriteLine("Invalid key. Press any key to try again.");
-                Console.ReadKey();
+                Menu.InvalidInput();
             }
         }
     }
     public static int UserInput()
     {
-        Console.WriteLine("\nPress a key to make your choice: ");
+        Console.Write("\nPress a key to make your choice: ");
         char key = Console.ReadKey(true).KeyChar;
 
         //Returnerar int choice om key går att konvertera till int
