@@ -14,7 +14,7 @@ public static class Nav
             
             You are currently in: {currentRoom.Name}
 
-            Which room would you like to got to?
+            Which room would you like to go to?
 
             {currentRoom.PrintAdjacentRooms() /*Skriver ut en numrerad rumslista.*/}
             0. Return to menu.
