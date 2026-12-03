@@ -13,11 +13,13 @@ public static class Menu
 
     */
 
-    public static void StartMenu(Room currentRoom)
+    public static void StartMenu()
     {
+        Room currentRoom = Museum.Entrance; //Vi börjar i entrén.
         bool exit = false;
         while (!exit)
         {
+            Console.Clear();
             string welcomeMessage = $"""
             Welcome to the museum!
 
@@ -50,15 +52,15 @@ public static class Menu
                     exit = ExitProgram();
                     break;
                 default:
-                    Console.Clear();
-                    Console.WriteLine("\n! Invalid input - Try again !\n");
+                    Console.WriteLine("Invalid key. Press any key to try again.");
+                    Console.ReadKey();
                     break;
             }
         }
 
     }
 
-    public static void RoomMenu(Room currentRoom) //blir det väl typ? Om jag inte tänker helknas
+    public static void RoomMenu(Room currentRoom) 
     {
 
         bool exit = false;
@@ -74,7 +76,7 @@ public static class Menu
             }
             else
             {
-                Console.WriteLine($"This room is displaying {currentRoom.ArtInRoom.Count} piece(s) of art."); //(kanske mer specifikt) (kanske lägga stil på konst i art)
+                Console.WriteLine($"This room is displaying {currentRoom.ArtInRoom.Count} piece(s) of art.");
             }
 
             Console.WriteLine("What do you want to do: ");
@@ -82,11 +84,11 @@ public static class Menu
             Console.WriteLine("1. Move to another room");
             if (noArt)
             {
-                Console.WriteLine("2. Exit museum");
+                Console.WriteLine("0. Exit museum");
             }
             else
             {
-                Console.WriteLine("2. Look at the art \n3. Exit museum");
+                Console.WriteLine("2. Look at the art \n0. Exit museum");
             }
 
             char choice = Console.ReadKey(true).KeyChar;
@@ -99,69 +101,65 @@ public static class Menu
                     break;
 
                 case '2':
-                    if (noArt)
-                    {
-                        exit = ExitProgram();
-                    }
-                    else
-                    {
-                        ArtworkMenu(currentRoom);
-                    }
+                    ArtworkMenu(currentRoom);
                     break;
 
-                case '3':
-                    if (!noArt)
-                    {
-                        exit = ExitProgram();
-                    }
-                    else
-                    {
-                        Console.Clear();
-                        Console.WriteLine("! Invalid input !");
-                        Thread.Sleep(1000);
-                    }
+                case '0':
+                    exit = ExitProgram();
                     break;
 
                 default:
-                    Console.Clear();
-                    Console.WriteLine("! Invalid input !"); //Smartare text sen
-                    Thread.Sleep(1000);
+                    Console.WriteLine("Invalid key. Press any key to try again.");
+                    Console.ReadKey();
                     break;
             }
         }
-    }
-
-    public static Room NavigationMenu(Room currentRoom)
-    {
-        
-        return currentRoom;
     }
 
 
     public static void ArtworkMenu(Room currentRoom)
     {
-        int artChoice = 0; //Fast här har vi input?
+
         while (true)
         {
-            switch (artChoice)
+            Console.Clear();
+            Console.Write("\x1b[3J\x1b[2J\x1b[H"); //Artworks är för stora och sparas ovanför konsolfönstret. Detta fixar.
+            Console.WriteLine("Which artwork would you like to look at?");
+            currentRoom.PrintArtInRoom();
+            Console.WriteLine("0. Return");
+
+            int choice = Nav.UserInput();
+
+             if(choice >= 1 && choice <= currentRoom.ArtInRoom.Count)
             {
-                //Kanske om man på något vis kan anpassa hur många cases det finns beroende
-                //på hur många artwork ett rum har
+                ShowArtwork(currentRoom.ArtInRoom[choice - 1]);
             }
+            else if(choice == 0)
+            {
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Invalid key. Press any key to try again.");
+                Console.ReadKey();
+            }
+
         }
     }
 
-    public static void ShowArtwork(Art art) //Denna kanske ska ligga inne i Art eller Room
+    public static void ShowArtwork(Art currentArt) //Denna kanske ska ligga inne i Art eller Room
     {
         Console.Clear();
-        ShowBorder(art.Artwork.Art, '#');
+        Console.Write("\x1b[3J\x1b[2J\x1b[H"); //Artworks är för stora och sparas ovanför konsolfönstret. Detta fixar.
+        ShowBorder(currentArt.Artwork.Art, '#');
         string fullDescription = $"""
-        Title: {art.Title}
-        Artist: {art.Artist}
-        Description: {art.Description}
+        Title: {currentArt.Title}
+        Artist: {currentArt.Artist}
+        Description: {currentArt.Description}
         """;
         ShowBorder(fullDescription, '¤');
         ShowBorder("Press any key to go back to the room.", '-');
+        Console.ReadKey(true);
     }
 
 

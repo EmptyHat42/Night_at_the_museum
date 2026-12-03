@@ -40,7 +40,7 @@ public static class Nav
             }
         }
     }
-    private static int UserInput()
+    public static int UserInput()
     {
         Console.WriteLine("\nPress a key to make your choice: ");
         char key = Console.ReadKey(true).KeyChar;
