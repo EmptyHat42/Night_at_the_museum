@@ -124,7 +124,7 @@ public static class Museum
     );
     public static Art Venusaur = new Art(
         "Pokemon 0003 Venusaur",
-        Artwork.ivysaur,
+        Artwork.venusaur,
         "Mr Potato Man",
         """
         Ascii art of the pokémon Venusaur
