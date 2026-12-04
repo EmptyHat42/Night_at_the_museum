@@ -223,7 +223,7 @@ public static class Menu
         if (choice == 1)
         {
             exit = true;
-            Console.WriteLine("\nExiting museum...");
+            Console.Write("\n\nExiting museum...");
             Thread.Sleep(1500);
         }
         
